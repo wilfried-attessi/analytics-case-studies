@@ -1,5 +1,30 @@
 # Analytics Case Studies
 
+## Three projects you can run
+
+[Interactive demos](https://wilfried-attessi.github.io/#lab) · [Démos en français](https://wilfried-attessi.github.io/fr.html#lab)
+
+| Project | Decision | Code |
+|---|---|---|
+| [Azure Functions pipeline](azure_pipeline/) | Can a batch retry inflate sales? Reconcile 13,500 lines to 11,990 orders. | [Blob bindings](azure_pipeline/function_app.py) · [Validation](azure_pipeline/pipeline.py) |
+| [Fraud detection](fraud_detection/) | With 50 reviews, which ranking catches more simulated anomalies? | [Robust scoring](fraud_detection/review.py) · [Tests](fraud_detection/test_review.py) |
+| [SQL business analytics](sql_analytics/) | Why does the Q4 sales leader finish last on gross profit? | [CTEs and window functions](sql_analytics/performance.sql) · [Tests](sql_analytics/test_report.py) |
+
+The pipeline and SQL report share the same synthetic orders. The payment study generates a separate chronological sample. All three run locally on Python 3.12 using the standard library. Only the optional [Azure binding check](azure_pipeline/#check-the-azure-adapter) needs an SDK.
+
+```sh
+git clone https://github.com/wilfried-attessi/analytics-case-studies.git
+cd analytics-case-studies
+python -m unittest discover -v
+python -m azure_pipeline.sample
+python -m fraud_detection.review
+python -m sql_analytics.report
+```
+
+[export_demo.py](export_demo.py) recomputes the aggregates behind the interactive demos. All sample records are generated in memory.
+
+## Academic projects
+
 ### [NYC Airbnb · Run the pricing and room-type example](nyc-listings/)
 
 A five-person sprint took 42,336 input rows down to 42,000 distinct listings. Only 41,990 had usable prices. I implemented price summaries by borough and the room-type distribution. The public [Python example](nyc-listings/listings.py) demonstrates the denominator checks on synthetic records and includes [tests](nyc-listings/test_listings.py).

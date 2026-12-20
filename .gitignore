@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+local.settings.json
+*.jsonl
+.env
+.env.*
