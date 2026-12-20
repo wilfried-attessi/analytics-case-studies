@@ -1,5 +1,11 @@
 # Analytics Case Studies
 
+### [NYC Airbnb · Run the pricing and room-type example](nyc-listings/)
+
+A five-person sprint took 42,336 input rows down to 42,000 distinct listings. Only 41,990 had usable prices. I implemented price summaries by borough and the room-type distribution. The public [Python example](nyc-listings/listings.py) demonstrates the denominator checks on synthetic records and includes [tests](nyc-listings/test_listings.py).
+
+## Additional studies
+
 Four short team projects covering predictive, prescriptive and BI work. Each was done by a team of four; on each one I worked across framing the problem, building the analysis and interpreting the results into recommendations.
 
 | Project | Question | Tools | Headline result |
